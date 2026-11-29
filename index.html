@@ -442,6 +442,36 @@
       color: var(--text-dim);
     }
     .veille-placeholder i { font-size: 2.5rem; margin-bottom: 1rem; color: var(--accent); opacity: 0.5; }
+    .veille-carousel-wrap { overflow: hidden; position: relative; margin-bottom: 2.5rem; }
+    .veille-carousel-wrap::before,
+    .veille-carousel-wrap::after {
+      content: ''; position: absolute; top: 0; width: 80px; height: 100%; z-index: 2; pointer-events: none;
+    }
+    .veille-carousel-wrap::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+    .veille-carousel-wrap::after  { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
+    .veille-track {
+      display: flex; gap: 1.3rem; width: max-content;
+      animation: veilleScroll 60s linear infinite;
+    }
+    .veille-track:hover { animation-play-state: paused; }
+    @keyframes veilleScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .skills-track {
+      display: flex; gap: .5rem; width: max-content; align-items: center;
+      animation: veilleScroll 25s linear infinite;
+      padding: .3rem .5rem;
+    }
+    .skills-track-rev { animation-direction: reverse; }
+    .skills-track:hover, .skills-track-rev:hover { animation-play-state: paused; }
+    .veille-card {
+      width: 290px; flex-shrink: 0;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.4rem; display: flex; flex-direction: column; gap: .7rem;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .veille-card:hover { border-color: rgba(45,125,210,0.35); box-shadow: var(--glow); }
 
     /* ── Tableau synthèse ── */
     .synthese-card {
@@ -697,7 +727,7 @@
         <div class="card" style="margin-bottom:1.2rem">
           <div class="card-icon icon-cyan"><i class="fas fa-rocket"></i></div>
           <h3 style="font-family:'Syne',sans-serif;font-weight:700;color:var(--text);margin-bottom:.5rem">Objectif</h3>
-          <p style="color:var(--text-dim);font-size:.9rem">Approfondir mes compétences en administration systèmes et réseaux tout au long de mon BTS. À l'issue de la formation, j'envisage soit d'intégrer directement le marché du travail en tant que technicien réseau ou administrateur systèmes, soit de me réorienter vers une autre filière selon les opportunités.</p>
+          <p style="color:var(--text-dim);font-size:.9rem">Approfondir mes compétences en administration systèmes et réseaux tout au long de mon BTS. À l'issue de la formation, je prévois de me réorienter vers une autre filière.</p>
         </div>
         <div class="card">
           <div class="card-icon icon-purple"><i class="fas fa-laptop-code"></i></div>
@@ -705,12 +735,25 @@
           <p style="color:var(--text-dim);font-size:.9rem;margin-bottom:.8rem">Technologies et outils étudiés en formation et en entreprise.</p>
           <div style="display:flex;flex-wrap:wrap;gap:.4rem">
             <span class="tag">Linux</span>
+            <span class="tag">Debian</span>
             <span class="tag">Cisco</span>
             <span class="tag">Packet Tracer</span>
             <span class="tag">GLPI</span>
             <span class="tag">TCP/IP</span>
             <span class="tag">LAN</span>
             <span class="tag">VLAN</span>
+            <span class="tag">Routage</span>
+            <span class="tag">VM</span>
+            <span class="tag">VirtualBox</span>
+            <span class="tag">DHCP</span>
+            <span class="tag">SSH</span>
+            <span class="tag">Apache2</span>
+            <span class="tag">MariaDB</span>
+            <span class="tag">Wireshark</span>
+            <span class="tag">STP</span>
+            <span class="tag">OSPF</span>
+            <span class="tag">ACL</span>
+            <span class="tag">Cryptographie</span>
             <span class="tag">NAS <span style="font-size:.78em;opacity:.75">(niveau basique)</span></span>
           </div>
         </div>
@@ -805,11 +848,11 @@
         <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:auto">
           <div style="display:flex;align-items:center;gap:.5rem">
             <span style="display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:#00a855;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);padding:.2rem .6rem;border-radius:100px"><i class="fas fa-check"></i> Terminées</span>
-            <span style="font-size:.82rem;color:var(--text-dim)">1 formation</span>
+            <span style="font-size:.82rem;color:var(--text-dim)">4 formations</span>
           </div>
           <div style="display:flex;align-items:center;gap:.5rem">
             <span style="display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:#e07800;font-weight:600;background:rgba(224,120,0,0.08);border:1px solid rgba(224,120,0,0.2);padding:.2rem .6rem;border-radius:100px"><i class="fas fa-spinner fa-spin"></i> En cours</span>
-            <span style="font-size:.82rem;color:var(--text-dim)">5 formations</span>
+            <span style="font-size:.82rem;color:var(--text-dim)">2 formations</span>
           </div>
           <a href="cisco_formations.html" class="btn btn-outline" style="font-size:.78rem;padding:.4rem 1rem;width:fit-content;margin-top:.3rem">
             <i class="fas fa-list"></i> Voir les formations
@@ -824,17 +867,37 @@
         <p>Formations en ligne sur le <strong style="color:var(--text)">RGPD</strong> et la protection des données personnelles, proposées par la CNIL.</p>
         <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:auto">
           <div style="display:flex;align-items:center;gap:.5rem">
-            <span style="display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:#00a855;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);padding:.2rem .6rem;border-radius:100px"><i class="fas fa-check"></i> Terminée</span>
-            <span style="font-size:.82rem;color:var(--text-dim)">Module 1</span>
+            <span style="display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:#00a855;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);padding:.2rem .6rem;border-radius:100px"><i class="fas fa-check"></i> Terminées</span>
+            <span style="font-size:.82rem;color:var(--text-dim)">Modules 1 &amp; 2</span>
           </div>
           <div style="display:flex;align-items:center;gap:.5rem">
             <span style="display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;color:#e07800;font-weight:600;background:rgba(224,120,0,0.08);border:1px solid rgba(224,120,0,0.2);padding:.2rem .6rem;border-radius:100px"><i class="fas fa-spinner fa-spin"></i> En cours</span>
-            <span style="font-size:.82rem;color:var(--text-dim)">Module 2</span>
+            <span style="font-size:.82rem;color:var(--text-dim)">Module 3</span>
           </div>
           <a href="rgpd_formations.html" class="btn btn-outline" style="font-size:.78rem;padding:.4rem 1rem;width:fit-content;margin-top:.3rem">
             <i class="fas fa-list"></i> Voir les formations
           </a>
         </div>
+      </div>
+
+      <!-- Cisco Badges -->
+      <div class="card cert-card">
+        <div class="card-icon icon-orange"><i class="fas fa-medal"></i></div>
+        <h3>Cisco – Badges officiels</h3>
+        <p>3 badges délivrés par <strong style="color:var(--text)">Cisco Networking Academy</strong> après validation des cours : <em>IT Customer Support Basics</em>, <em>Bases du matériel informatique</em> et <em>Introduction à la cybersécurité</em>.</p>
+        <a href="cisco_badges.png" target="_blank" class="btn btn-outline" style="font-size:.8rem;padding:.45rem 1rem;width:fit-content;margin-top:auto">
+          <i class="fas fa-award"></i> Voir mes badges
+        </a>
+      </div>
+
+      <!-- Cisco Achievements -->
+      <div class="card cert-card">
+        <div class="card-icon icon-cyan"><i class="fas fa-trophy"></i></div>
+        <h3>Cisco – Achievements</h3>
+        <p>10 achievements obtenus par la validation de modules dans les parcours <strong style="color:var(--text)">Technicien réseau</strong> et <strong style="color:var(--text)">IT Support Specialist</strong> sur Cisco Networking Academy.</p>
+        <a href="cisco_achievements.png" target="_blank" class="btn btn-outline" style="font-size:.8rem;padding:.45rem 1rem;width:fit-content;margin-top:auto">
+          <i class="fas fa-trophy"></i> Voir mes achievements
+        </a>
       </div>
 
     </div>
@@ -939,62 +1002,293 @@
       </div>
     </div>
 
-    <!-- Articles -->
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-bottom:2.5rem">
+    <!-- Articles – carrousel défilant -->
+    <div class="veille-carousel-wrap">
+      <div class="veille-track">
 
-      <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
-        <div style="display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">LeMagIT</span>
-          <span style="font-size:.75rem;color:var(--text-dim)">22 mai 2026</span>
+        <!-- 1 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">ANSSI</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">Dossier</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Qu'est-ce qu'un rançongiciel ?</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Les ransomwares chiffrent les fichiers de la victime et exigent une rançon en échange de la clé de déchiffrement. L'ANSSI détaille leur mode de fonctionnement, les vecteurs d'infiltration courants (phishing, RDP, faille VPN) et les premières actions à mener.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">Définition</span>
+            <a href="https://www.ssi.gouv.fr/particulier/bonnes-pratiques/se-proteger-contre-les-rancongiciels/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
         </div>
-        <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Ransomware & IA générative : Titan montre une voie qui mène bien plus loin</h4>
-        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Le groupe cybercriminel Titan utilise l'IA générative pour produire des contenus narratifs destinés à renforcer la pression psychologique sur ses victimes. Première confirmation concrète de l'intégration de l'IA dans les attaques ransomware.</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
-          <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Ransomwares · IA</span>
-          <a href="https://www.lemagit.fr/tribune/Ransomware-IA-generative-Titan-montre-une-voie-qui-mene-bien-plus-loin" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
-        </div>
-      </div>
 
-      <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
-        <div style="display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Caducee.net</span>
-          <span style="font-size:.75rem;color:var(--text-dim)">21 mai 2026</span>
+        <!-- 2 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">LeMagIT</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">22 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Ransomware & IA générative : Titan montre une voie qui mène bien plus loin</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Le groupe cybercriminel Titan utilise l'IA générative pour produire des contenus narratifs destinés à renforcer la pression psychologique sur ses victimes. Première confirmation concrète de l'intégration de l'IA dans les attaques ransomware.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Ransomwares · IA</span>
+            <a href="https://www.lemagit.fr/tribune/Ransomware-IA-generative-Titan-montre-une-voie-qui-mene-bien-plus-loin" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
         </div>
-        <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Cybersécurité en santé 2025 : les rançongiciels reculent, les comptes compromis progressent</h4>
-        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Rapport 2025 du CERT Santé : 764 incidents déclarés dans le secteur médical. Si les ransomwares sont en recul, les comptes compromis et les accès illégitimes progressent. La menace évolue mais reste critique dans le milieu hospitalier.</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
-          <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">CERT Santé · ANSSI</span>
-          <a href="https://www.caducee.net/actualite-medicale/16900/cybersecurite-en-sante-2025-les-rancongiciels-reculent-les-comptes-compromis-progressent.html" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
-        </div>
-      </div>
 
-      <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
-        <div style="display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Journal du Net</span>
-          <span style="font-size:.75rem;color:var(--text-dim)">23 mai 2026</span>
+        <!-- 3 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Numerama</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">2024</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Double extorsion : les ransomwares volent avant de chiffrer</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">La double extorsion est devenue la norme : les attaquants exfiltrent d'abord les données sensibles, puis les chiffrent. Si la victime refuse de payer, ses fichiers sont publiés. Une technique qui double la pression et rend le refus de payer plus coûteux.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Évolution · Tactiques</span>
+            <a href="https://www.numerama.com/cyberguerre/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
         </div>
-        <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Cybersécurité : ce que les dirigeants ne peuvent plus ignorer</h4>
-        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">En 2026, un dirigeant peut être sanctionné s'il n'a pas suffisamment anticipé un risque cyber. La responsabilité ne se limite plus au seul directeur exécutif : l'ensemble des dirigeants est désormais concerné par les obligations en matière de cybersécurité.</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
-          <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">Juridique · ANSSI</span>
-          <a href="https://www.journaldunet.com/cybersecurite/1550475-cybersecurite-ce-que-les-dirigeants-ne-peuvent-plus-ignorer/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
-        </div>
-      </div>
 
-      <div class="card" style="display:flex;flex-direction:column;gap:.7rem">
-        <div style="display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Next.ink</span>
-          <span style="font-size:.75rem;color:var(--text-dim)">24 mai 2026</span>
+        <!-- 4 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Caducee.net</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">21 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Cybersécurité en santé 2025 : les rançongiciels reculent, les comptes compromis progressent</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Rapport 2025 du CERT Santé : 764 incidents déclarés dans le secteur médical. Si les ransomwares sont en recul, les comptes compromis et les accès illégitimes progressent. La menace évolue mais reste critique dans le milieu hospitalier.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">CERT Santé · ANSSI</span>
+            <a href="https://www.caducee.net/actualite-medicale/16900/cybersecurite-en-sante-2025-les-rancongiciels-reculent-les-comptes-compromis-progressent.html" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
         </div>
-        <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Saisie d'un VPN utilisé dans la quasi-totalité des grandes enquêtes cyber d'Europol</h4>
-        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Opération internationale menée par la police française, néerlandaise et 14 autres pays : un VPN massivement utilisé par des groupes de ransomware pour anonymiser leurs attaques a été saisi et démantelé. Une réponse concrète des autorités face aux cybermenaces.</p>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
-          <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Europol · International</span>
-          <a href="https://next.ink/238940/saisie-dun-vpn-utilise-dans-la-quasi-totalite-des-grandes-enquetes-cyber-deuropol/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
-        </div>
-      </div>
 
-    </div>
+        <!-- 5 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">ANSSI</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">Guide 2024</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Les attaques par rançongiciels, tous concernés – Comment se préparer et réagir ?</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Guide complet de l'ANSSI sur la prévention : sauvegardes hors ligne, authentification multi-facteurs, segmentation réseau, plan de reprise d'activité. Et les étapes à suivre si l'attaque a déjà eu lieu.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">Prévention · Défense</span>
+            <a href="https://www.ssi.gouv.fr/guide/les-attaques-par-rancongiciels-tous-concernes/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Journal du Net</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">23 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Cybersécurité : ce que les dirigeants ne peuvent plus ignorer</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">En 2026, un dirigeant peut être sanctionné s'il n'a pas suffisamment anticipé un risque cyber. La responsabilité ne se limite plus au seul directeur exécutif : l'ensemble des dirigeants est désormais concerné par les obligations légales.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">Juridique · ANSSI</span>
+            <a href="https://www.journaldunet.com/cybersecurite/1550475-cybersecurite-ce-que-les-dirigeants-ne-peuvent-plus-ignorer/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Cybermalveillance</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">2025</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Ransomware : comment réagir en cas d'attaque ?</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Cybermalveillance.gouv.fr détaille la marche à suivre : isoler les machines infectées, ne pas payer la rançon, déposer plainte et contacter un prestataire spécialisé. Les rançongiciels restent la première menace pour les professionnels en France.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Réponse · Incident</span>
+            <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/conseils-pratiques/rancongiciel-ransomware" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Next.ink</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">24 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Saisie d'un VPN utilisé dans la quasi-totalité des grandes enquêtes cyber d'Europol</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Opération internationale menée par la police française, néerlandaise et 14 autres pays : un VPN massivement utilisé par des groupes de ransomware pour anonymiser leurs attaques a été saisi et démantelé. Une réponse concrète des autorités face aux cybermenaces.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Europol · International</span>
+            <a href="https://next.ink/238940/saisie-dun-vpn-utilise-dans-la-quasi-totalite-des-grandes-enquetes-cyber-deuropol/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Solutions-Numériques</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">13 juil. 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">JadePuffer : quand le ransomware devient agentique</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Une nouvelle génération de ransomware intègre des agents IA autonomes capables de naviguer dans les systèmes, identifier les cibles et exfiltrer des données sans intervention humaine. JadePuffer illustre comment l'IA rend les attaques plus furtives et plus difficiles à contrer.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(124,92,252,0.08);border:1px solid rgba(124,92,252,0.2);color:var(--accent2);padding:.2rem .6rem;border-radius:100px">IA · Agentic</span>
+            <a href="https://www.solutions-numeriques.com/jadepuffer-quand-le-ransomware-devient-agentique/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">ITdaily</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">30 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Le ransomware devient plus intelligent, vos sauvegardes le sont-elles aussi ?</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Les dernières variantes de ransomware ciblent directement les sauvegardes pour empêcher toute restauration. Chiffrement des snapshots, suppression des Shadow Copies, attaque des offsite backups : comment adapter sa stratégie de défense face à une menace qui évolue en permanence.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Évolution · Sauvegardes</span>
+            <a href="https://itdaily.fr/blogs/securite/ransomware-devient-plugs-intelligent-vos-sauvegardes-aussi/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- Duplication pour boucle infinie -->
+        <!-- 1 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">ANSSI</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">Dossier</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Qu'est-ce qu'un rançongiciel ?</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Les ransomwares chiffrent les fichiers de la victime et exigent une rançon en échange de la clé de déchiffrement. L'ANSSI détaille leur mode de fonctionnement, les vecteurs d'infiltration courants (phishing, RDP, faille VPN) et les premières actions à mener.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">Définition</span>
+            <a href="https://www.ssi.gouv.fr/particulier/bonnes-pratiques/se-proteger-contre-les-rancongiciels/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">LeMagIT</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">22 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Ransomware & IA générative : Titan montre une voie qui mène bien plus loin</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Le groupe cybercriminel Titan utilise l'IA générative pour produire des contenus narratifs destinés à renforcer la pression psychologique sur ses victimes. Première confirmation concrète de l'intégration de l'IA dans les attaques ransomware.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Ransomwares · IA</span>
+            <a href="https://www.lemagit.fr/tribune/Ransomware-IA-generative-Titan-montre-une-voie-qui-mene-bien-plus-loin" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Numerama</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">2024</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Double extorsion : les ransomwares volent avant de chiffrer</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">La double extorsion est devenue la norme : les attaquants exfiltrent d'abord les données sensibles, puis les chiffrent. Si la victime refuse de payer, ses fichiers sont publiés. Une technique qui double la pression et rend le refus de payer plus coûteux.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Évolution · Tactiques</span>
+            <a href="https://www.numerama.com/cyberguerre/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Caducee.net</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">21 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Cybersécurité en santé 2025 : les rançongiciels reculent, les comptes compromis progressent</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Rapport 2025 du CERT Santé : 764 incidents déclarés dans le secteur médical. Si les ransomwares sont en recul, les comptes compromis et les accès illégitimes progressent. La menace évolue mais reste critique dans le milieu hospitalier.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">CERT Santé · ANSSI</span>
+            <a href="https://www.caducee.net/actualite-medicale/16900/cybersecurite-en-sante-2025-les-rancongiciels-reculent-les-comptes-compromis-progressent.html" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">ANSSI</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">Guide 2024</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Les attaques par rançongiciels, tous concernés – Comment se préparer et réagir ?</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Guide complet de l'ANSSI sur la prévention : sauvegardes hors ligne, authentification multi-facteurs, segmentation réseau, plan de reprise d'activité. Et les étapes à suivre si l'attaque a déjà eu lieu.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">Prévention · Défense</span>
+            <a href="https://www.ssi.gouv.fr/guide/les-attaques-par-rancongiciels-tous-concernes/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Journal du Net</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">23 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Cybersécurité : ce que les dirigeants ne peuvent plus ignorer</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">En 2026, un dirigeant peut être sanctionné s'il n'a pas suffisamment anticipé un risque cyber. La responsabilité ne se limite plus au seul directeur exécutif : l'ensemble des dirigeants est désormais concerné par les obligations légales.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(0,168,85,0.08);border:1px solid rgba(0,168,85,0.2);color:#00a855;padding:.2rem .6rem;border-radius:100px">Juridique · ANSSI</span>
+            <a href="https://www.journaldunet.com/cybersecurite/1550475-cybersecurite-ce-que-les-dirigeants-ne-peuvent-plus-ignorer/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Cybermalveillance</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">2025</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Ransomware : comment réagir en cas d'attaque ?</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Cybermalveillance.gouv.fr détaille la marche à suivre : isoler les machines infectées, ne pas payer la rançon, déposer plainte et contacter un prestataire spécialisé. Les rançongiciels restent la première menace pour les professionnels en France.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Réponse · Incident</span>
+            <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/conseils-pratiques/rancongiciel-ransomware" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Next.ink</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">24 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Saisie d'un VPN utilisé dans la quasi-totalité des grandes enquêtes cyber d'Europol</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Opération internationale menée par la police française, néerlandaise et 14 autres pays : un VPN massivement utilisé par des groupes de ransomware pour anonymiser leurs attaques a été saisi et démantelé. Une réponse concrète des autorités face aux cybermenaces.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Europol · International</span>
+            <a href="https://next.ink/238940/saisie-dun-vpn-utilise-dans-la-quasi-totalite-des-grandes-enquetes-cyber-deuropol/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Solutions-Numériques</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">13 juil. 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">JadePuffer : quand le ransomware devient agentique</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Une nouvelle génération de ransomware intègre des agents IA autonomes capables de naviguer dans les systèmes, identifier les cibles et exfiltrer des données sans intervention humaine. JadePuffer illustre comment l'IA rend les attaques plus furtives et plus difficiles à contrer.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(124,92,252,0.08);border:1px solid rgba(124,92,252,0.2);color:var(--accent2);padding:.2rem .6rem;border-radius:100px">IA · Agentic</span>
+            <a href="https://www.solutions-numeriques.com/jadepuffer-quand-le-ransomware-devient-agentique/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="veille-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">ITdaily</span>
+            <span style="font-size:.75rem;color:var(--text-dim)">30 mai 2026</span>
+          </div>
+          <h4 style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--text);line-height:1.4">Le ransomware devient plus intelligent, vos sauvegardes le sont-elles aussi ?</h4>
+          <p style="font-size:.85rem;color:var(--text-dim);line-height:1.6;flex:1">Les dernières variantes de ransomware ciblent directement les sauvegardes pour empêcher toute restauration. Chiffrement des snapshots, suppression des Shadow Copies, attaque des offsite backups : comment adapter sa stratégie de défense face à une menace qui évolue en permanence.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border)">
+            <span style="display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;background:rgba(45,125,210,0.08);border:1px solid rgba(45,125,210,0.2);color:var(--accent);padding:.2rem .6rem;border-radius:100px">Évolution · Sauvegardes</span>
+            <a href="https://itdaily.fr/blogs/securite/ransomware-devient-plugs-intelligent-vos-sauvegardes-aussi/" target="_blank" style="font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:.3rem">Lire <i class="fas fa-external-link-alt" style="font-size:.65rem"></i></a>
+          </div>
+        </div>
+
+      </div><!-- .veille-track -->
+    </div><!-- .veille-carousel-wrap -->
 
     <!-- Bouton Notion -->
     <div style="text-align:center;margin-bottom:2.5rem">
